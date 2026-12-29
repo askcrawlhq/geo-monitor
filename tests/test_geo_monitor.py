@@ -295,7 +295,7 @@ class NoKey(Case):
         self.assertEqual(code, 0)
         self.assertIn("397 条回答", said)
         page = Path("geo-monitor-演示报告.html").read_text("utf-8")
-        for title in ("哪道题换了推荐对象", "两期各用了哪几页来源", "哪些变化先别当真", "每家 AI 各提到几次", "合并后 52 条", "只数“声阔”：30 条", "一次都没提到", "逐条原文"):
+        for title in ("哪道题换了推荐对象", "两期各用了哪几页来源", "哪些变化先别当真", "每家 AI 各提到几次", "合并后 52 条", "只数“声阔”：30 条", "一次都没提到", "逐条原文", "回答由 AI 生成，原样保存，没有核实其中的说法"):
             self.assertIn(title, page)
         self.assertNotRegex(page, r"<(script|link|img|iframe)[^>]+(src|href)=")  # 一个文件就够，不去外面取东西。
         self.assertEqual(self.go("init")[0], 0)
@@ -329,6 +329,7 @@ class Import(Case):
         self.assertIn("声阔：这期 2 条回答里提到 1 条（50%），上期 1 条里 1 条（100%）", said)
         self.assertEqual([each.name for each in periods()], ["2026-12-20", "2026-12-27"])
         self.assertIn("“推荐了谁”的判断，所以按品牌表里的写法数", self.page())
+        self.assertIn("回答由 AI 生成，原样保存，没有核实其中的说法", self.page())
         self.assertIn("导入过了", self.go("import", "c.csv")[1])
         self.assertEqual(len(periods()), 2)
 

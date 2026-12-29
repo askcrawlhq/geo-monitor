@@ -239,7 +239,7 @@ def _answers(report: Report) -> str:
                     title = f"{'这期' if at else '上期'} {day} · {engine_name(engine)} · 第 {each['sample']} 次" if report.paired else f"{engine_name(engine)} · 第 {each['sample']} 次"
                     blocks.append(f"<details{f' id={_id(report, each)}' if at else ''}><summary>{escape(title)}<br><small>{escape(said)}</small></summary><div class=text>{_prose(each['text'], report)}</div>{_sources(each)}</details>")
         parts.append(f"<details><summary>{escape(prompt)}　<small>{len(blocks)} 条</small></summary>{''.join(blocks)}</details>")
-    return f"<h2 id=answers>逐条原文</h2><p class=screen>点开一道题，看每条回答的全文和来源。品牌表里的写法标了黄色。</p><p class=soft>打印时不带原文，要核对请看网页版。</p><div class=screen>{''.join(parts)}</div>"
+    return f"<h2 id=answers>逐条原文</h2><p class=screen>回答由 AI 生成，原样保存，没有核实其中的说法。</p><p class=screen>点开一道题，看每条回答的全文和来源。品牌表里的写法标了黄色。</p><p class=soft>打印时不带原文，要核对请看网页版。</p><div class=screen>{''.join(parts)}</div>"
 
 
 def _sources(answer: Answer) -> str:
