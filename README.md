@@ -2,7 +2,9 @@
 
 服务商说豆包推荐你了？把题放进来，一条命令重新问一遍，每条原文都留着，自己数。geo-monitor 通过 AskCrawl 到豆包、DeepSeek、元宝、千问的手机 App 和网页里提问，取回回答原文和来源，出一份中文报告；下周再跑一次，自动告诉你哪道题换了推荐对象、是谁顶上来的。
 
-先看一份真实报告，不用注册，不用 Key，不联网（要 Python 3.9 以上）：
+[点开看一份真实报告](https://www.askcrawl.com/zh/tools/geo-report-demo/?utm_source=pypi-geo-monitor)，不用安装或注册。
+
+在电脑上离线看同一份报告，用 Python 3.9 以上，不用 Key。
 
 ```bash
 pip install geo-monitor
