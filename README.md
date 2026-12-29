@@ -5,7 +5,7 @@
 先看一份真实报告，不用注册，不用 Key，不联网（要 Python 3.9 以上）：
 
 ```bash
-pip install https://github.com/askcrawlhq/geo-monitor/archive/refs/heads/main.zip
+pip install geo-monitor
 geo-monitor demo --open
 ```
 
