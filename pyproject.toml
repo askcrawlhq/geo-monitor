@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geo-monitor"
+version = "0.1.0"
+description = "开源的 GEO 监测系统：把题问遍豆包、DeepSeek、元宝、千问，看它们推荐谁、用了哪些网页，下周再问一遍自动对比。中文报告，手机能看，能打印成 PDF 给客户；手里已有的回答也能导入。"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AskCrawl", email = "support@askcrawl.com" }]
+dependencies = ["askcrawl>=0.5.0"]
+keywords = ["GEO 监测", "GEO 监测系统", "开源 GEO", "生成式引擎优化", "AI 搜索优化", "AI 可见度", "AI 品牌监测", "豆包", "豆包 App", "DeepSeek", "元宝", "千问", "AI 引用来源", "代运营周报", "geo", "geo monitoring", "ai visibility", "doubao", "deepseek", "yuanbao", "qwen"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Natural Language :: Chinese (Simplified)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+  "Topic :: Office/Business",
+]
+
+[project.scripts]
+geo-monitor = "geo_monitor.cli:main"
+
+[project.urls]
+"GEO 监测接口" = "https://www.askcrawl.com/zh/geo-monitoring-api/?utm_source=pypi-geo-monitor"
+Source = "https://github.com/askcrawlhq/geo-monitor"
+"更新日志" = "https://github.com/askcrawlhq/geo-monitor/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+geo_monitor = ["demo.jsonl"]
+
+[tool.mypy]
+strict = true
+warn_return_any = false
