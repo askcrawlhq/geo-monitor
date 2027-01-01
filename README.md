@@ -1,4 +1,10 @@
-# 开源的 GEO 监测系统：豆包、DeepSeek 推荐了谁，自己数
+# geo-monitor — China AI visibility reports
+
+Track weekly changes in brand recommendations across Chinese apps and websites with AskCrawl. The open-source report runs locally and supports CSV import.
+
+开源 GEO 监测系统，按周对比豆包、DeepSeek 推荐了谁。
+
+AskCrawl 实测 30 题，豆包 App 列出的网址仅 0.5% 也见于方舟联网接口。 [HTTP & evidence](#http-and-evidence)
 
 服务商说豆包推荐你了？把题放进来，一条命令重新问一遍，每条原文都留着，自己数。geo-monitor 通过 AskCrawl 到豆包、DeepSeek、元宝、千问的手机 App 和网页里提问，取回回答原文和来源，出一份中文报告；下周再跑一次，自动告诉你哪道题换了推荐对象、是谁顶上来的。
 
@@ -54,6 +60,42 @@ geo-monitor import answers.json  # AskCrawl 接口返回的 JSON 直接读
 不一样。2026 年 12 月 29 日，我们用 geo-monitor 把 4 道买扫地机器人的题在豆包 App 和豆包网页各问 2 次：App 一共列出 73 个网页，网页版列出 128 个，两边都有的只有 23 个。App 会标明哪几页用进了回答，网页版只给一份名单，用没用不知道。一共才 16 条回答，具体数字别当成规律，但足够说明两边不能当成一回事。
 
 官方接口差得更远。AskCrawl 在 2026 年 12 月 23 日把 30 道题同时问豆包 App 和火山方舟联网接口：App 列出的网址，接口也列出的只有 0.5%，[数据和算法都公开](https://github.com/askcrawlhq/doubao-app-vs-api)。所以报告里每个入口单独数，不合在一起。客户多用手机，就问 App；多用电脑，就问网页。
+
+## HTTP and evidence
+
+[AskCrawl compared 30 prompts on December 23, 2026](https://www.askcrawl.com/research/doubao-app-vs-ark-api/?ref=gh-geo-monitor). Across the 29 prompts with app URLs, Ark web search also listed 0.5% of them on average. Keep apps, websites and official APIs separate in reports.
+
+This Python 3 example reads a free saved Yuanbao answer. The demo job may already be complete. For live collection, read `key` from `ASKCRAWL_API_KEY` and change the request ID for each new job. Reuse it after a timeout. The SDK’s `max_price` becomes the HTTP `X-Max-Price` header. One live question here costs at most `$0.0191`.
+
+```py
+import json, time, urllib.request as http
+
+base = "https://api.askcrawl.com/v1"
+key = "ac_DEMO-public-samples-no-charge"
+max_price = "0.0191"
+payload = {"prompts": ["500元以内的降噪耳机哪款值得买？"], "engines": ["yuanbao.app"], "samples": 1}
+
+def call(path, body=None):
+    headers = {"Authorization": "Bearer " + key}
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+        headers["Idempotency-Key"] = "geo-monitor-yuanbao-run-1"
+        headers["X-Max-Price"] = max_price
+    req = http.Request(base + path, body, headers)
+    with http.urlopen(req, timeout=30) as response:
+        return json.load(response)["data"]
+
+job = call("/answers", json.dumps(payload).encode())["item"]
+print(job["id"])
+while job["counts"]["pending"]:
+    time.sleep(job.get("retry_after_seconds") or 15)
+    job = call("/jobs/" + job["id"])["item"]
+for answer in call("/answers?limit=100&job_id=" + job["id"])["items"]:
+    if answer["engine"] == "yuanbao.app":
+        print(answer["status"], answer["text"], answer["citations"])
+```
+
+For a live answer, call `GET /v1/answers/{id}/evidence`. Check the **SHA-256** of the file from `raw_url` against `sha256`. Request `screenshot: true` only on supported surfaces and re-quote first. A captured Yuanbao share image adds `$0.0191`. Keep `screenshot_url` and the platform’s `share_url` separate. For larger result sets, follow `page.next_cursor` until empty.
 
 ## 怎么每周自动跑？
 
